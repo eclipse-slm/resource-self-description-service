@@ -3,7 +3,6 @@ package org.eclipse.slm.selfdescriptionservice.app.web;
 import org.apache.commons.lang3.ArrayUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import org.springframework.boot.web.server.autoconfigure.ServerProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Conditional;
 import org.springframework.context.annotation.Configuration;
@@ -48,7 +47,6 @@ public class WebSecurityConfig {
     @Bean
     SecurityFilterChain filterChain(
             HttpSecurity http,
-            ServerProperties serverProperties,
             @Value("${security.enabled:true}") boolean securityEnabled,
             @Value("${security.origins:[]}") String[] origins,
             @Value("${security.auth-white-list:[]}") String[] configuredAuthWhiteList)
@@ -76,10 +74,6 @@ public class WebSecurityConfig {
             }));
             // Enable and configure CORS
             http.cors(cors -> cors.configurationSource(corsConfigurationSource(origins)));
-            // If SSL enabled, disable http (https only)
-            if (serverProperties.getSsl() != null && serverProperties.getSsl().isEnabled()) {
-                http.requiresChannel(channel -> channel.anyRequest().requiresSecure());
-            }
         }
         else {
             // Enable and configure CORS
