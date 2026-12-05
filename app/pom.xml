@@ -120,9 +120,15 @@
 
         <dependency>
             <groupId>org.eclipse.slm</groupId>
-            <artifactId>common.aas.clients</artifactId>
-            <version>${common.aas.version}</version>
-            <scope>compile</scope>
+            <artifactId>aas.clients.shell-registry</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.eclipse.slm</groupId>
+            <artifactId>aas.clients.submodel-registry</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.eclipse.slm</groupId>
+            <artifactId>aas.clients.shell-repository</artifactId>
         </dependency>
 
         <!-- Kotlin Standard Library -->
