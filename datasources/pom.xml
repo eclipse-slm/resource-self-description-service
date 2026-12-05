@@ -35,8 +35,7 @@
         <!-- Spring !-->
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-web</artifactId>
-            <version>${spring.boot.version}</version>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
         </dependency>
 
         <dependency>
@@ -73,7 +72,7 @@
         <dependency>
             <groupId>org.springdoc</groupId>
             <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
-            <version>${springdoc-openapi-starter-webmvc-ui.version}</version>
+            <version>${springdoc.openapi.version}</version>
         </dependency>
 
         <dependency>
@@ -117,12 +116,6 @@
             <groupId>io.prometheus</groupId>
             <artifactId>prometheus-metrics-simpleclient-bridge</artifactId>
             <version>${prometheus-metrics-simpleclient-bridge.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>org.eclipse.digitaltwin.basyx</groupId>
-            <artifactId>basyx.core</artifactId>
-            <version>${basyx.version}</version>
-            <scope>compile</scope>
         </dependency>
 
         <!-- Testing !-->

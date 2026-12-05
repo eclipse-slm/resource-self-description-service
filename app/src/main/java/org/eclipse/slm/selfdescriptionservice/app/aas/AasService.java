@@ -10,7 +10,6 @@ import org.eclipse.digitaltwin.aas4j.v3.model.impl.DefaultReference;
 import org.eclipse.digitaltwin.aas4j.v3.model.impl.DefaultSubmodelDescriptor;
 import org.eclipse.digitaltwin.aas4j.v3.model.KeyTypes;
 import org.eclipse.digitaltwin.aas4j.v3.model.ReferenceTypes;
-import org.eclipse.digitaltwin.basyx.http.Base64UrlEncodedIdentifier;
 import org.eclipse.slm.aas.clients.core.error.ConflictException;
 import org.eclipse.slm.aas.clients.shellregistry.AasRegistryClient;
 import org.eclipse.slm.aas.clients.shellregistry.AasRegistryClientFactory;
@@ -19,12 +18,14 @@ import org.eclipse.slm.aas.clients.shellservice.AasServiceClient;
 import org.eclipse.slm.aas.clients.submodelregistry.SubmodelRegistryClient;
 import org.eclipse.slm.aas.clients.submodelregistry.SubmodelRegistryClientFactory;
 import org.eclipse.slm.aas.core.version.ApiVersion;
+import org.eclipse.slm.aas.server.core.endpoint.AasEndpoint;
 import org.eclipse.slm.selfdescriptionservice.datasources.DatasourceService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
+import java.net.URI;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -35,19 +36,22 @@ public class AasService {
 
     private final DatasourceService datasourceService;
     private final String aasId;
-    private final String deploymentUrl;
+    private final URI deploymentUrl;
+    private final AasEndpoint endpoint;
 
     private final AasRegistryClientFactory aasRegistryClientFactory;
     private final SubmodelRegistryClientFactory submodelRegistryClientFactory;
 
     public AasService(@Value("${resource.aas.id}") String aasId,
                       @Value("${deployment.url}") String deploymentUrl,
+                      AasEndpoint selfDescriptionEndpoint,
                       DatasourceService datasourceService,
                       AasRegistryClientFactory aasRegistryClientFactory,
                       SubmodelRegistryClientFactory submodelRegistryClientFactory) {
         this.datasourceService = datasourceService;
         this.aasId = aasId;
-        this.deploymentUrl = deploymentUrl;
+        this.deploymentUrl = URI.create(deploymentUrl);
+        this.endpoint = selfDescriptionEndpoint;
         this.aasRegistryClientFactory = aasRegistryClientFactory;
         this.submodelRegistryClientFactory = submodelRegistryClientFactory;
     }
@@ -79,14 +83,13 @@ public class AasService {
         var submodelRegistryClient = this.submodelRegistryClient();
         var metaDataOfSubmodels = new HashSet<>(this.datasourceService.getMetaDataOfSubmodels());
         for (var submodelMetaData : metaDataOfSubmodels) {
-                var submodelIdEncoded = new Base64UrlEncodedIdentifier(submodelMetaData.getId());
-                var url = this.deploymentUrl + "/submodels/" + submodelIdEncoded.getEncodedIdentifier();
+                var url = this.endpoint.submodelUrl(this.deploymentUrl, Map.of(), submodelMetaData.getId());
                 submodelRegistryClient.upsertSubmodelDescriptor(new DefaultSubmodelDescriptor.Builder()
                         .id(submodelMetaData.getId())
                         .idShort(submodelMetaData.getId())
                         .semanticId(submodelMetaData.getSemanticId())
                         .endpoints(new DefaultEndpoint.Builder()
-                                ._interface("SUBMODEL-3.0")
+                                ._interface("SUBMODEL-" + this.endpoint.apiVersion().major() + "." + this.endpoint.apiVersion().minor())
                                 .protocolInformation(new DefaultProtocolInformation.Builder()
                                         .endpointProtocol("http")
                                         .href(url)
