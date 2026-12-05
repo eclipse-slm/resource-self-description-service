@@ -3,7 +3,7 @@ package org.eclipse.slm.selfdescriptionservice.app.web;
 import org.apache.commons.lang3.ArrayUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import org.springframework.boot.autoconfigure.web.ServerProperties;
+import org.springframework.boot.web.server.autoconfigure.ServerProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Conditional;
 import org.springframework.context.annotation.Configuration;
@@ -18,7 +18,7 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.security.oauth2.jwt.JwtDecoders;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
+import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
@@ -58,7 +58,7 @@ public class WebSecurityConfig {
             // Configure authorization
             var authWhiteList = (String[]) ArrayUtils.addAll(configuredAuthWhiteList, STATIC_AUTH_WHITELIST);
             http.authorizeHttpRequests(requests -> requests
-                    .requestMatchers(Stream.of(authWhiteList).map(AntPathRequestMatcher::new).toArray(AntPathRequestMatcher[]::new)).permitAll()
+                    .requestMatchers(Stream.of(authWhiteList).map(PathPatternRequestMatcher.withDefaults()::matcher).toArray(PathPatternRequestMatcher[]::new)).permitAll()
                     .anyRequest().authenticated());
             http.oauth2ResourceServer(oauth2 -> oauth2.jwt(jwt -> jwt.jwtAuthenticationConverter(jwtConverter)));
             // State-less session (state in access-token only)
