@@ -57,8 +57,8 @@
         <prometheus-metrics-simpleclient-bridge.version>1.0.0</prometheus-metrics-simpleclient-bridge.version>
         <oshi.version>6.9.0</oshi.version>
         <!-- AAS !-->
-        <aas.aas4j.version>1.0.5</aas.aas4j.version>
-        <common.aas.version>1.4.0-SNAPSHOT</common.aas.version>
+        <aas.aas4j.version>2.0.2</aas.aas4j.version>
+        <aas.sdk.version>1.1.0-SNAPSHOT</aas.sdk.version>
         <basyx.version>2.0.0-milestone-07</basyx.version>
         <!-- Testing -->
         <assertj.version>3.27.6</assertj.version>
@@ -78,6 +78,15 @@
     <dependencyManagement>
 
         <dependencies>
+            <!-- AAS SDK: must be imported before spring-cloud-dependencies (Feign version) -->
+            <dependency>
+                <groupId>org.eclipse.slm</groupId>
+                <artifactId>aas.bom</artifactId>
+                <version>${aas.sdk.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
             <!-- Spring -->
             <dependency>
                 <groupId>org.springframework.boot</groupId>
@@ -546,6 +555,16 @@
         <repository>
             <id>github</id>
             <url>https://maven.pkg.github.com/eclipse-slm/slm</url>
+        </repository>
+        <repository>
+            <id>central-snapshots</id>
+            <url>https://central.sonatype.com/repository/maven-snapshots/</url>
+            <releases>
+                <enabled>false</enabled>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
         </repository>
     </repositories>
 
