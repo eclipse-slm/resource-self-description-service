@@ -1,5 +1,6 @@
 import org.eclipse.digitaltwin.aas4j.v3.model.impl.DefaultAssetAdministrationShell;
-import org.eclipse.slm.common.aas.clients.shellrepository.AasRepositoryClient;
+import org.eclipse.slm.aas.clients.shellrepository.AasRepositoryClient;
+import org.eclipse.slm.aas.core.version.ApiVersion;
 import org.eclipse.slm.selfdescriptionservice.app.Application;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
@@ -46,12 +47,14 @@ public class TestingResourceSelfDescriptionServiceTests {
     static void startContainers() {
         environment.start();
         var id = "Resource_" + resourceId;
-        var aasRepository = new AasRepositoryClient("http://localhost:8081");
+        var aasRepository = AasRepositoryClient.builder("http://localhost:8081")
+                .apiVersion(ApiVersion.V3_0)
+                .build();
         var default_des = new DefaultAssetAdministrationShell.Builder()
                 .id(id)
                 .idShort(id);
 
-        aasRepository.createOrUpdateAas(default_des.build());
+        aasRepository.upsertShell(default_des.build());
     }
 
 

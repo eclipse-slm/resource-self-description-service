@@ -1,15 +1,11 @@
 package org.eclipse.slm.selfdescriptionservice.app;
 
-import org.eclipse.slm.common.aas.clients.conceptdescriptionrepository.ConceptDescriptionRepositoryClient;
-import org.eclipse.slm.common.aas.clients.shellrepository.AasRepositoryClientFactory;
-import org.eclipse.slm.common.aas.clients.submodelrepository.SubmodelRepositoryClientFactory;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
-import org.springframework.context.annotation.FilterType;
 import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import java.util.concurrent.Executor;
@@ -17,16 +13,8 @@ import java.util.concurrent.Executor;
 @SpringBootApplication(exclude = {DataSourceAutoConfiguration.class})
 @ComponentScan(basePackages = {
         "org.eclipse.slm.selfdescriptionservice",
-        "org.eclipse.slm.common.aas.clients",
-    },
-    excludeFilters = @ComponentScan.Filter(
-            type = FilterType.ASSIGNABLE_TYPE,
-            classes = {
-                    ConceptDescriptionRepositoryClient.class,
-                    AasRepositoryClientFactory.class,
-                    SubmodelRepositoryClientFactory.class
-            }
-    )
+        "org.eclipse.slm.aas.clients",
+    }
 )
 @EnableAsync
 @EnableConfigurationProperties
