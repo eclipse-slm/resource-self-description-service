@@ -1,7 +1,6 @@
 package org.eclipse.slm.selfdescriptionservice.datasources;
 
 import org.eclipse.digitaltwin.aas4j.v3.model.Submodel;
-import org.eclipse.digitaltwin.basyx.core.exceptions.ElementDoesNotExistException;
 import org.eclipse.slm.selfdescriptionservice.datasources.base.SubmodelMetaData;
 import org.eclipse.slm.selfdescriptionservice.datasources.base.AbstractDatasource;
 import org.eclipse.slm.selfdescriptionservice.datasources.base.DataSourceValueNotFoundException;
@@ -52,7 +51,7 @@ public class DatasourceService {
                         return Optional.of(datasource);
                     }
                 } catch (IOException e) {
-                    throw new ElementDoesNotExistException();
+                    LOG.warn("Datasource '{}' failed while looking up submodel '{}'", datasource.getDatasourceName(), submodelId, e);
                 }
             }
         } else {

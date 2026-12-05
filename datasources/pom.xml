@@ -118,12 +118,6 @@
             <artifactId>prometheus-metrics-simpleclient-bridge</artifactId>
             <version>${prometheus-metrics-simpleclient-bridge.version}</version>
         </dependency>
-        <dependency>
-            <groupId>org.eclipse.digitaltwin.basyx</groupId>
-            <artifactId>basyx.core</artifactId>
-            <version>${basyx.version}</version>
-            <scope>compile</scope>
-        </dependency>
 
         <!-- Testing !-->
         <dependency>

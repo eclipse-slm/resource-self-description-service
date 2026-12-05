@@ -96,28 +96,16 @@
         </dependency>
 
         <dependency>
-            <groupId>org.eclipse.digitaltwin.basyx</groupId>
-            <artifactId>basyx.submodelrepository-core</artifactId>
-            <version>${basyx.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>org.eclipse.digitaltwin.basyx</groupId>
-            <artifactId>basyx.submodelrepository-http</artifactId>
-            <version>${basyx.version}</version>
-            <exclusions>
-                <exclusion>
-                    <groupId>org.springdoc</groupId>
-                    <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
-                </exclusion>
-            </exclusions>
-        </dependency>
-        <dependency>
             <groupId>org.eclipse.slm.self-description-service</groupId>
             <artifactId>datasources</artifactId>
             <version>${project.version}</version>
             <scope>compile</scope>
         </dependency>
 
+        <dependency>
+            <groupId>org.eclipse.slm</groupId>
+            <artifactId>aas.server.spring</artifactId>
+        </dependency>
         <dependency>
             <groupId>org.eclipse.slm</groupId>
             <artifactId>aas.clients.shell-registry</artifactId>
