@@ -55,7 +55,7 @@
         <prometheus-metrics-simpleclient-bridge.version>1.0.0</prometheus-metrics-simpleclient-bridge.version>
         <oshi.version>6.9.0</oshi.version>
         <!-- AAS !-->
-        <aas.aas4j.version>2.0.2</aas.aas4j.version>
+        <aas.aas4j.version>3.0.1</aas.aas4j.version>
         <aas.sdk.version>1.1.0-SNAPSHOT</aas.sdk.version>
         <!-- Testing -->
         <assertj.version>3.27.6</assertj.version>
