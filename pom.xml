@@ -53,7 +53,7 @@
         <apache.commons.compress.version>1.28.0</apache.commons.compress.version>
         <docker-java.version>3.7.1</docker-java.version>
         <prometheus-metrics-simpleclient-bridge.version>1.10.0</prometheus-metrics-simpleclient-bridge.version>
-        <oshi.version>6.9.0</oshi.version>
+        <oshi.version>7.8.1</oshi.version>
         <!-- AAS !-->
         <aas.aas4j.version>2.0.2</aas.aas4j.version>
         <aas.sdk.version>1.1.0-SNAPSHOT</aas.sdk.version>
