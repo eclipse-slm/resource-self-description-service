@@ -41,7 +41,7 @@
         <spring.boot.version>4.2.0</spring.boot.version>
         <spring-cloud.version>2026.0.0</spring-cloud.version>
         <springaddons-c4-soft.version>9.7.1</springaddons-c4-soft.version>
-        <spring-cloud-contract-wiremock.version>4.1.4</spring-cloud-contract-wiremock.version>
+        <spring-cloud-contract-wiremock.version>5.0.3</spring-cloud-contract-wiremock.version>
         <!-- Common !-->
         <keycloak.version>19.0.3</keycloak.version>
         <freemarker.version>2.3.35</freemarker.version>
