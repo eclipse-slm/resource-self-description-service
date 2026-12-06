@@ -1,6 +1,7 @@
 package org.eclipse.slm.selfdescriptionservice.app.aas;
 
 import org.eclipse.digitaltwin.aas4j.v3.model.Submodel;
+import org.eclipse.digitaltwin.aas4j.v3.model.impl.DefaultSubmodel;
 import org.eclipse.slm.aas.core.paging.Page;
 import org.eclipse.slm.aas.core.paging.PageRequest;
 import org.eclipse.slm.aas.server.core.provider.RequestContext;
@@ -41,7 +42,7 @@ public class DatasourceSubmodelProvider implements SubmodelProvider {
             return Optional.empty();
         }
         try {
-            return datasource.get().getSubmodelById(submodelId);
+            return datasource.get().getSubmodelById(submodelId).map(DatasourceSubmodelProvider::plain);
         } catch (IOException e) {
             throw new UncheckedIOException("Datasource failed to provide submodel '" + submodelId + "'", e);
         }
@@ -52,10 +53,36 @@ public class DatasourceSubmodelProvider implements SubmodelProvider {
         // First submodel wins if two datasources provide the same id; the SDK sorts and pages the list
         var byId = new LinkedHashMap<String, Submodel>();
         for (var submodel : this.datasourceService.getSubmodels()) {
-            byId.putIfAbsent(submodel.getId(), submodel);
+            byId.putIfAbsent(submodel.getId(), plain(submodel));
         }
         var all = new ArrayList<>(byId.values());
         all.sort(Comparator.comparing(Submodel::getId));
         return Page.last(all);
+    }
+
+    /**
+     * The submodel as plain {@link DefaultSubmodel}. Datasources may return subclasses with getters of their own
+     * (such as {@code DockerSubmodel#getContainers()}); the server writes a submodel with the JSON mapper of its
+     * runtime class, so these getters would end up in the JSON or, for {@code Optional}, fail the request.
+     */
+    static Submodel plain(Submodel submodel) {
+        if (submodel.getClass() == DefaultSubmodel.class) {
+            return submodel;
+        }
+        return new DefaultSubmodel.Builder()
+                .id(submodel.getId())
+                .idShort(submodel.getIdShort())
+                .category(submodel.getCategory())
+                .kind(submodel.getKind())
+                .semanticId(submodel.getSemanticId())
+                .supplementalSemanticIds(submodel.getSupplementalSemanticIds())
+                .description(submodel.getDescription())
+                .displayName(submodel.getDisplayName())
+                .administration(submodel.getAdministration())
+                .qualifiers(submodel.getQualifiers())
+                .extensions(submodel.getExtensions())
+                .embeddedDataSpecifications(submodel.getEmbeddedDataSpecifications())
+                .submodelElements(submodel.getSubmodelElements())
+                .build();
     }
 }
