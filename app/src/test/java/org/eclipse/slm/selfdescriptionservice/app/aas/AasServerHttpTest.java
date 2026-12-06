@@ -97,6 +97,14 @@ class AasServerHttpTest {
     }
 
     @Test
+    void servesASubmodelSubclassWithoutItsOwnGetters() throws Exception {
+        mvc.perform(get("/submodels/" + encode(StubDatasource.SUBMODEL_B)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.idShort").value("StubB"))
+                .andExpect(jsonPath("$.extra").doesNotExist());
+    }
+
+    @Test
     void unknownSubmodelIs404() throws Exception {
         mvc.perform(get("/submodels/" + encode("http://example.org/submodels/unknown")))
                 .andExpect(status().isNotFound());

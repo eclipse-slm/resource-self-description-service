@@ -103,7 +103,7 @@ public class SystemInfoDataSource extends AbstractDatasource {
 
     @Override
     public Optional<Submodel> getSubmodelById(String id) {
-        if (!provideSubmodels) {
+        if (!provideSubmodels || !SystemInfoSubmodel.getMetaData(this.resourceId).getId().equals(id)) {
             return Optional.empty();
         }
 

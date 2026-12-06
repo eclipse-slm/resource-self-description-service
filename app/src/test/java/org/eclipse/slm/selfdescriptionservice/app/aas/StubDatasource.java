@@ -29,9 +29,25 @@ class StubDatasource extends AbstractDatasource {
                 .build();
     }
 
+    /**
+     * A submodel class with getters of its own, like {@code DockerSubmodel}: they are not part of the AAS model and
+     * must not reach the JSON.
+     */
+    static class ExtendedSubmodel extends DefaultSubmodel {
+        ExtendedSubmodel(Submodel submodel) {
+            setId(submodel.getId());
+            setIdShort(submodel.getIdShort());
+            setSubmodelElements(submodel.getSubmodelElements());
+        }
+
+        public Optional<?> getExtra() {
+            return Optional.of("not AAS");
+        }
+    }
+
     @Override
     public List<Submodel> getSubmodels() {
-        return List.of(submodel(SUBMODEL_B, "StubB", "b"), submodel(SUBMODEL_A, "StubA", "a"));
+        return List.of(new ExtendedSubmodel(submodel(SUBMODEL_B, "StubB", "b")), submodel(SUBMODEL_A, "StubA", "a"));
     }
 
     @Override
