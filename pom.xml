@@ -46,7 +46,7 @@
         <keycloak.version>19.0.3</keycloak.version>
         <freemarker.version>2.3.35</freemarker.version>
         <snakeyaml.version>2.7</snakeyaml.version>
-        <jayway.jsonpath.version>2.9.0</jayway.jsonpath.version>
+        <jayway.jsonpath.version>3.0.0</jayway.jsonpath.version>
         <apache.httpcomponents>4.5.14</apache.httpcomponents>
         <apache.httpcomponents.core5.version>5.5</apache.httpcomponents.core5.version>
         <apache.httpcomponents.client5.version>5.6.5</apache.httpcomponents.client5.version>
