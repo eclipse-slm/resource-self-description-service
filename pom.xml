@@ -42,14 +42,9 @@
         <spring-cloud.version>2026.0.0</spring-cloud.version>
         <!-- Common !-->
         <freemarker.version>2.3.35</freemarker.version>
-        <snakeyaml.version>2.7</snakeyaml.version>
         <jayway.jsonpath.version>3.0.0</jayway.jsonpath.version>
-        <apache.httpcomponents>4.5.14</apache.httpcomponents>
-        <apache.httpcomponents.core5.version>5.5</apache.httpcomponents.core5.version>
-        <apache.httpcomponents.client5.version>5.6.5</apache.httpcomponents.client5.version>
         <apache.commons.compress.version>1.28.0</apache.commons.compress.version>
         <docker-java.version>3.7.1</docker-java.version>
-        <prometheus-metrics-simpleclient-bridge.version>1.10.0</prometheus-metrics-simpleclient-bridge.version>
         <oshi.version>7.8.1</oshi.version>
         <!-- AAS !-->
         <!-- also manages the aas4j versions (aas.bom): aas4j must match the version aas-sdk is built against -->
