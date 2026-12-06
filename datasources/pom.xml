@@ -96,7 +96,6 @@
         <dependency>
             <groupId>org.eclipse.digitaltwin.aas4j</groupId>
             <artifactId>aas4j-dataformat-aasx</artifactId>
-            <version>${aas.aas4j.version}</version>
         </dependency>
 
         <dependency>
