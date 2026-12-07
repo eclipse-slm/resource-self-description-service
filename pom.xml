@@ -48,7 +48,7 @@
         <oshi.version>7.8.1</oshi.version>
         <!-- AAS !-->
         <!-- also manages the aas4j versions (aas.bom): aas4j must match the version aas-sdk is built against -->
-        <aas.sdk.version>1.1.0-SNAPSHOT</aas.sdk.version>
+        <aas.sdk.version>2.0.0-SNAPSHOT</aas.sdk.version>
         <!-- Testing -->
         <assertj.version>3.27.7</assertj.version>
         <jacoco.version>0.8.16</jacoco.version>
