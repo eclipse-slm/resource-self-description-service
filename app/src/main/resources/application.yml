@@ -103,6 +103,15 @@ aas:
     port: 8083
     path:
     url: ${aas.submodel-registry.scheme}://${aas.submodel-registry.host}:${aas.submodel-registry.port}${aas.submodel-registry.path}
+  # Bearer token (OAuth2 client credentials) for the AAS registry, submodel registry and the AAS of the resource
+  auth:
+    enabled: false
+    token-uri:
+    client-id:
+    client-secret:
+  registration:
+    # a failed registration of the submodels is retried in this interval until it succeeded once
+    retry-interval: 60s
 
 ### Data Sources
 datasources:
