@@ -45,7 +45,7 @@
         <jayway.jsonpath.version>3.0.0</jayway.jsonpath.version>
         <apache.commons.compress.version>1.28.0</apache.commons.compress.version>
         <docker-java.version>3.7.1</docker-java.version>
-        <oshi.version>7.8.1</oshi.version>
+        <oshi.version>7.8.2</oshi.version>
         <!-- AAS !-->
         <!-- also manages the aas4j versions (aas.bom): aas4j must match the version aas-sdk is built against -->
         <aas.sdk.version>2.0.0-SNAPSHOT</aas.sdk.version>
