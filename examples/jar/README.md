@@ -3,7 +3,7 @@
 This directory contains an example how to deploy the self-description-service using a JAR file and to register it as a systemd service unit.
 
 ### Prerequisites:
-- Java 21 or higher installed on your system
+- Java 25 or higher installed on your system
 - Linux distribution with systemd (if you want to register the service as a systemd unit)
 
 ### Execution
