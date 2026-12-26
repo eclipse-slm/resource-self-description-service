@@ -37,8 +37,8 @@
         <maven.plugin.enforcer.version>3.7.0</maven.plugin.enforcer.version>
         <!-- Spring -->
         <springdoc.openapi.version>3.3.0</springdoc.openapi.version>
-        <spring.boot.version>4.2.0</spring.boot.version>
-        <spring-cloud.version>2026.0.0</spring-cloud.version>
+        <spring.boot.version>4.2.1</spring.boot.version>
+        <spring-cloud.version>2026.0.1</spring-cloud.version>
         <!-- Common !-->
         <freemarker.version>2.3.35</freemarker.version>
         <jayway.jsonpath.version>3.0.0</jayway.jsonpath.version>
@@ -47,7 +47,7 @@
         <oshi.version>7.9.0</oshi.version>
         <!-- AAS !-->
         <!-- also manages the aas4j versions (aas.bom): aas4j must match the version aas-sdk is built against -->
-        <aas.sdk.version>2.0.0</aas.sdk.version>
+        <aas.sdk.version>2.1.0</aas.sdk.version>
         <!-- Testing -->
         <assertj.version>3.27.7</assertj.version>
         <jacoco.version>0.8.16</jacoco.version>
